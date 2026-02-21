@@ -29,21 +29,17 @@ export async function subscribeToKlaviyo(email: string): Promise<void> {
           profile: {
             data: {
               type: "profile",
-              attributes: {
-                email,
-              },
+              attributes: { email },
             },
           },
         },
         relationships: {
           list: {
-            data: {
-              type: "list",
-              id: KLAVIYO_LIST,
-            },
+            data: { type: "list", id: KLAVIYO_LIST },
           },
         },
       },
+      company_id: KLAVIYO_KEY,
     }),
   });
 
